@@ -17,7 +17,7 @@ fun main() {
     print("Enter an operator (+, -, *, /): ")
     val operator = readlnOrNull()
 
-    if (operator == null || operator.length != 1 || operator[0] !in listOf('+', '-', '*', '/')) {
+    if (operator == null || operator.length != 1 || operator[0] !in "+-*/") {
         println("Error! operator is not correct")
         return
     }
@@ -35,6 +35,7 @@ fun main() {
             }
             first / second
         }
+        else -> throw IllegalStateException("Invalid operator. This should not happen.")
     }
 
     println("$first $op $second = $result")
